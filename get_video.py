@@ -86,8 +86,8 @@ def getRecordList(access_token):
     return record_list
 
 # if __name__ == '__main__':
-#     passwd = "zsq20100806"
-#     name = "jhpyS01594@al"
+#     passwd = ""
+#     name = ""
 #     output_dir = "./output_m3u8/"
 #     name_dict = {}
 #     access_token = getAccessToken(name, passwd)
