@@ -48,24 +48,26 @@ time.sleep(1)
 up = get_userinfo()
 if not up:
     print("未检测到登录信息，请确保本机存在爱问云且登陆过至少一次")
-    exit(0)
+    name = input("请输入用户名：")
+    passwd = input("请输入密码：")
+    up = [name, passwd]
+    hashed = False
 else:
     print("信息嗅探成功，请核验是否正确：\n")
     print("用户名：%s"%up[0])
     print("密码（为保护用户信息，该内容经过加密）：%s"%up[1])
     i = input("\n若正确，请输入y/Y；其他字母代表不正确：")
-    
-hashed = True
-if i not in ["y", "Y"]:
-    choose = input("请尝试 重新运行爱问云[输入0] 或 手动输入账密[输入1]：")
-    if choose == "0":
-        print("请重新运行爱问云后再次启动本程序。")
-        exit(0)
-    elif choose == "1":
-        name = input("请输入用户名：")
-        passwd = input("请输入密码：")
-        up = [name, passwd]
-        hashed = False
+    hashed = True
+    if i not in ["y", "Y"]:
+        choose = input("请尝试 重新运行爱问云[输入0] 或 手动输入账密[输入1]：")
+        if choose == "0":
+            print("请重新运行爱问云后再次启动本程序。")
+            exit(0)
+        elif choose == "1":
+            name = input("请输入用户名：")
+            passwd = input("请输入密码：")
+            up = [name, passwd]
+            hashed = False
         
 print("\n\n===========================================================\n正在获取登录令牌……")
 time.sleep(1)
@@ -102,7 +104,7 @@ for record_ in record_list:
     bh += 1
     
 for b in range(bh):
-    print("[%s] 课程名称：%s 课程系列序号：%s 课程日期：%s" % (b, info[str(b)]["classname"], name_dict[info[str(b)]["classname"]] - info[str(b)]["classnum"], info[str(b)]["classdate"]), info[bh]["addr"])
+    print("[%s] 课程名称：%s 课程系列序号：%s 课程日期：%s" % (b, info[str(b)]["classname"], name_dict[info[str(b)]["classname"]] - info[str(b)]["classnum"], info[str(b)]["classdate"]), info[str(b)]["addr"])
 
 bhs = input("===========================================================\n请输入需要下载的视频编号（用逗号隔开；连续编号可用连字符，例如：2,3,10-15,21）【方括号内为视频编号】：")
 cwd = os.getcwd()
