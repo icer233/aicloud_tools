@@ -1,6 +1,6 @@
 import requests, hashlib,os
 
-UA = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) ai_client/1.07.126 Chrome/89.0.4389.128 Electron/12.0.18 Safari/537.36"
+UA = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) ai_client/1.07.136 Chrome/89.0.4389.128 Electron/12.0.18 Safari/537.36"
 
 def create_path(file_path):
     if not os.path.exists(file_path):
@@ -21,12 +21,13 @@ def download_m3u8_segments(m3u8_url, name, output_dir):
 def getAccessToken(name, passwd, hashed = False):
     login_url = "https://www.aiwenyun.cn/custom/usr/doLogin"
     login_headers = {
-        "host": "www.aiwenyun.cn",
         "user-agent": UA,
+        "device": "pc",
         "platform": "ai",
         "access-token": "previewToken",
         "Content-Type": "application/json",
-        "Accept": "*/*",
+        "version": "5.74.1066",
+        "accept": "*/*",
         "Sec-Fetch-Site": "cross-site",
         "Sec-Fetch-Mode": "cors",
         "Sec-Fetch-Dest": "empty",
@@ -37,17 +38,17 @@ def getAccessToken(name, passwd, hashed = False):
     if not hashed:
         passwd = hashlib.md5(passwd.encode()).hexdigest()
     login_payload = {
-        "clientVersion" : "5.52.217",
-        "deviceId" : "windows-b0a8dea9-174b-41fe-b69d-791fc30dbddc",
-        "deviceName" : "神威-太湖之光",
+        "clientVersion" : "5.74.1066",
+        "deviceId" : "windows-456aeb9f-e469-4594-8fa9-1cd59aeadd33",
+        "deviceName" : "ICER233",
         "loginName" : name,
         "name" : name,
-        "osInfo" : "AMD Ryzen 7 PRO 3700U w/ Radeon Vega Mobile Gfx 5.89G 2.92G Windows_NT10.0.22631 ia32 ",
+        "osInfo" : "Intel(R) Core(TM) i7-14650HX 31.72G 21.70G Windows_NT10.0.26300 ia32 ",
         "passwd" : passwd,
         "rawName" : name,
         "role" : 1,
-        "systemInfo" : "10.0.22631 ia32 1.07.126",
-        "version" : "12.0.18_5.52.217"
+        "systemInfo" : "10.0.26300 ia32 1.07.136",
+        "version" : "12.0.18_5.74.1066"
     }
 
 
@@ -60,9 +61,10 @@ def getAccessToken(name, passwd, hashed = False):
 def getRecordList(access_token):
     reclist_url = "https://www.aiwenyun.cn/liveclassgo/api/v1/history/listRecord"
     reclist_headers = {
-        "host": "www.aiwenyun.cn",
         "user-agent": UA,
         "platform": "ai",
+        "device": "pc",
+        "version": "5.74.1066",
         "access-token": access_token,
         "content-type": "application/json",
         "accept": "*/*",
